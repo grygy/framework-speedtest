@@ -1,0 +1,42 @@
+# Test the Quarkus API endpoints
+# You can use this file with HTTP clients like IntelliJ IDEA, VS Code REST Client, or curl
+
+### Health Check
+GET http://localhost:3003/health
+
+### Create a new name
+POST http://localhost:3003/api/names
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "birthdate": "1990-01-15",
+  "email": "john.doe@example.com",
+  "age": 34,
+  "city": "New York",
+  "country": "USA",
+  "occupation": "Software Engineer",
+  "phone": "+1-555-123-4567",
+  "isActive": true
+}
+
+### Get all names
+GET http://localhost:3003/api/names
+
+### Get name by ID (replace 1 with actual ID)
+GET http://localhost:3003/api/names/1
+
+### Test validation error
+POST http://localhost:3003/api/names
+Content-Type: application/json
+
+{
+  "name": "",
+  "birthdate": "invalid-date",
+  "email": "invalid-email",
+  "age": -5,
+  "city": "",
+  "country": "",
+  "occupation": "",
+  "phone": "invalid-phone"
+}
