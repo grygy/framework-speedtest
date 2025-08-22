@@ -151,7 +151,7 @@ Runs on: `http://localhost:3000`
 ```bash
 cd fastapi-app
 source venv/bin/activate
-uvicorn --host 0.0.0.0 --port 8082 src.main:app --no-access-log --loop uvloop --http httptools  --timeout-graceful-shutdown 30
+uvicorn --host 0.0.0.0 --port 8082 src.main:app --no-access-log --loop uvloop --http httptools --workers 1 --timeout-graceful-shutdown 30
 ```
 
 Runs on: `http://localhost:8082`
@@ -161,7 +161,7 @@ Runs on: `http://localhost:8082`
 ```bash
 cd starlette-app
 source venv/bin/activate
-uvicorn --host 0.0.0.0 --port 8081 src.main:app --no-access-log --loop uvloop --http httptools --timeout-graceful-shutdown 30
+uvicorn --host 0.0.0.0 --port 8081 src.main:app --no-access-log --loop uvloop --http httptools --workers 1 --timeout-graceful-shutdown 30
 ```
 
 Runs on: `http://localhost:8081`
@@ -175,22 +175,6 @@ java -jar target/quarkus-app/quarkus-run.jar
 ```
 
 Runs on: `http://localhost:3003`
-
-If you want to use native mode, you can run the following command:
-
-```bash
-cd quarkus-app
-
-# Pull builder image
-docker pull quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-24
-
-# Build
-./mvnw package -Pnative -Dquarkus.native.container-build=true \
-    -Dquarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-24
-
-```
-
-Also runs on: `http://localhost:3003` (port conflict with java version)
 
 ## Single CPU Core Configuration
 
