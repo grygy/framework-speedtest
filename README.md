@@ -1,12 +1,29 @@
-# JavaScript Framework Speed Test
+# Framework Performance Test
 
-This project contains five identical applications built with different frameworks to measure performance differences:
+This project contains five *identical* applications built with different frameworks to measure performance differences:
 
 - **Express.js Application** (`express-app/`)
 - **Next.js Application** (`nextjs-app/`)
 - **FastAPI Application** (`fastapi-app/`)
 - **Starlette Application** (`starlette-app/`)
 - **Quarkus Application** (`quarkus-app/`)
+
+## TL;DR
+
+- Run `./start_all_apps.sh` to start all applications.
+- Run `./kill_all_apps.sh` to stop all applications.
+- **Results are saved in `results/` directory.** Graphs are very useful otherwise it is an average of increase load run which does not make too much sense.
+- Check `stress_test/README.md` for instructions on how to run the stress test.
+
+### Quick results
+
+- Add name loadtest to 1400 RPS:
+  - Express.js: 880 RPS
+  - Next.js: 750 RPS
+  - FastAPI: 180 RPS
+  - Starlette: 180 RPS
+  - Quarkus: 550 RPS
+
 
 ## Features
 
