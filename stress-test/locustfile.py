@@ -80,7 +80,7 @@ class RampUpLoadShape(LoadTestShape):
             # Linear ramp: start with ~3 users (to get ~1 RPS), end with ~420 users (to get ~1400 RPS)
             # With wait_time of 0.1-0.5s average 0.3s, each user does ~3.33 requests per second
             # So to get 1400 RPS we need ~420 users
-            user_count = int(3 + (417 * run_time / 180))  # 3 to 420 users over 3 minutes
+            user_count = int(3 + (2000 * run_time / 180))  # 3 to 420 users over 3 minutes
             spawn_rate = max(1, user_count // 15)  # Slower spawn rate for gradual ramp
             return (user_count, spawn_rate)
         

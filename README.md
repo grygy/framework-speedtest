@@ -17,13 +17,28 @@ This project contains five *identical* applications built with different framewo
 
 ### Quick results
 
-- Add name loadtest to 1400 RPS:
-  - Express.js: 880 RPS
-  - Next.js: 750 RPS
-  - FastAPI: 180 RPS
-  - Starlette: 180 RPS
-  - Quarkus: 550 RPS
+- Add name loadtest to 1 400 RPS:
+  - **Express.js**: 880 RPS
+  - **Next.js**: 750 RPS
+  - **FastAPI**: 180 RPS
+  - **Starlette**: 180 RPS
+  - **Quarkus**: 1 375 RPS (did not throttle)
+    - With adjusted test maxed at 2 550 RPS (peak 2 900 with high latency)
 
+## Findings
+
+- By setting `UV_THREADPOOL_SIZE=1` does not make much difference (880 RPS vs 920 RPS).
+- Quarkus is the fastest. However, it behaves the most unpredictably. In some tests it peaked at 1 800 RPS, in others it was at 400 RPS or stoped responding for POST but health endpoint still worked. (See, `results/quarkus-add-name-strange-behavior.html` vs `results/express-add-name-sequential-runs.html`)
+  - Maybe MacOS with ARM chip is not the best for Quarkus?
+  - Maybe JVM is behaving?
+- Starlette and FastAPI have similar performance.
+- Surprisingly, Next.js is not much slower than Express.js.
+
+## Test environment
+
+- MacBook Pro M2 Pro 32 GB RAM
+- macOS Sequoia 15.6
+- Colima with 4 CPU and 8 GB RAM
 
 ## Features
 
@@ -201,7 +216,7 @@ All applications are configured to use only **1 CPU core**:
 - **Next.js**: `next.config.js` with `cpus: 1` + `UV_THREADPOOL_SIZE=1`
 - **FastAPI**: Uvicorn with `workers=1` + uvloop event loop
 - **Starlette**: Uvicorn with `workers=1` + uvloop event loop
-- **Quarkus**: Vert.x with `event-loops-pool-size=1` + `worker-pool-size=1`
+- **Quarkus**: Vert.x with `quarkus.vertx.event-loops-pool-size=1` + `quarkus.vertx.worker-pool-size=1` + `quarkus.http.io-threads=1`
 
 ## Testing the API
 
