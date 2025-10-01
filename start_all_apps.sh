@@ -34,6 +34,19 @@ echo $! >> $PID_FILE
 echo "Express.js started with PID: $!"
 
 echo
+echo "🔧 Building and Starting Express.js Bun Application..."
+cd express-app-bun
+bun install
+bun run build
+cd ..
+
+# Start Express.js Bun in nohup mode
+echo "Starting Express.js Bun on port 3002..."
+nohup bash -c "cd express-app-bun && bun start" > logs/express-bun.log 2>&1 &
+echo $! >> $PID_FILE
+echo "Express.js Bun started with PID: $!"
+
+echo
 echo "🔧 Building and Starting Next.js Application..."
 cd nextjs-app
 npm install
@@ -133,6 +146,14 @@ curl -X POST http://localhost:3001/api/names \
   -d "$TEST_DATA" \
   -w "\nResponse Code: %{http_code}\n" \
   -s || echo "❌ Express.js test failed"
+
+echo
+echo "Testing Express.js Bun (port 3002)..."
+curl -X POST http://localhost:3002/api/names \
+  -H "Content-Type: application/json" \
+  -d "$TEST_DATA" \
+  -w "\nResponse Code: %{http_code}\n" \
+  -s || echo "❌ Express.js Bun test failed"
 
 echo
 echo "Testing Next.js (port 3000)..."

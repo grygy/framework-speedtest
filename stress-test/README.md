@@ -4,6 +4,7 @@ This directory contains a Locust-based stress test for the `/api/names` endpoint
 
 - **Next.js** (http://localhost:3000) - Default target
 - **Express.js** (http://localhost:3001)  
+- **Express.js Bun** (http://localhost:3002)  
 - **FastAPI** (http://localhost:8082)
 - **Starlette** (http://localhost:8081)
 - **Quarkus** (http://localhost:3003)
@@ -32,6 +33,9 @@ locust -f locustfile.py --web-port 8089 --host http://localhost:3000
 
 # Express.js:
 locust -f locustfile.py --web-port 8090 --host http://localhost:3001
+
+# Express.js Bun:
+locust -f locustfile.py --web-port 8094 --host http://localhost:3002
 
 # FastAPI
 locust -f locustfile.py --web-port 8091 --host http://localhost:8082

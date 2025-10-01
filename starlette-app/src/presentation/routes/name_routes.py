@@ -12,3 +12,4 @@ name_routes = [
     Route("/api/names", name_controller.get_all_names, methods=["GET"]),
     Route("/api/names/{name_id:int}", name_controller.delete_name, methods=["DELETE"]),
 ]
+

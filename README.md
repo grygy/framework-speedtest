@@ -3,6 +3,7 @@
 This project contains five *identical* applications built with different frameworks to measure performance differences:
 
 - **Express.js Application** (`express-app/`)
+- **Express.js Bun Application** (`express-app-bun/`)
 - **Next.js Application** (`nextjs-app/`)
 - **FastAPI Application** (`fastapi-app/`)
 - **Starlette Application** (`starlette-app/`)
@@ -19,6 +20,7 @@ This project contains five *identical* applications built with different framewo
 
 - Add name loadtest to 1 400 RPS:
   - **Express.js**: 880 RPS
+  - **Express.js Bun**: 1030 RPS
   - **Next.js**: 750 RPS
   - **FastAPI**: 180 RPS
   - **Starlette**: 180 RPS
@@ -56,6 +58,7 @@ All applications use **3-layer architecture**:
 
 ### Technology Stack
 - **Express.js**: TypeScript + Zod validation + Drizzle ORM
+- **Express.js Bun**: TypeScript + Zod validation + Drizzle ORM
 - **Next.js**: TypeScript + Zod validation + Drizzle ORM  
 - **FastAPI**: Python + Pydantic validation + SQLAlchemy ORM
 - **Starlette**: Python + Pydantic validation + SQLAlchemy ORM
@@ -86,133 +89,16 @@ The `names` table contains:
 
 ## Setup
 
-### 1. Start PostgreSQL Database
-
-```bash
-docker-compose up -d
-```
-
-This starts PostgreSQL on `localhost:5432` with:
-- Database: `speedtest`
-- User: `testuser`
-- Password: `testpass`
-
-### 2. Build Express.js Application and push database tables
-
-```bash
-cd express-app
-npm install
-npm run build
-npm run db:push  # Create database tables
-```
-
-### 3. Build Next.js Application
-
-```bash
-cd nextjs-app
-npm install
-npm run build
-# no need to push database tables since express-app already did it
-```
-
-### 4. Build FastAPI Application
-
-```bash
-cd fastapi-app
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 5. Build Starlette Application
-
-```bash
-cd starlette-app
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 6. Build Quarkus Application
-
-1. (Optional) Install Java 21 and Quarkus CLI if not already installed.
-
-```bash
-brew install openjdk@21 # LTS version
-brew install quarkusio/tap/quarkus
-# Verify the installation
-quarkus --version
-
-# If java runtime is not found add the following to your .zshrc / .bashrc
-echo 'export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"' >> ~/.zshrc
-echo 'export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"' >> ~/.zshrc
-source ~/.zshrc
-```
-
-2. Build the Quarkus application
-
-```bash
-cd quarkus-app
-./mvnw clean package -DskipTests
-```
-
-
-
-## Running Applications
-
-### Express.js Application
-
-```bash
-cd express-app
-npm start
-```
-
-Runs on: `http://localhost:3001`
-
-### Next.js Application
-
-```bash
-cd nextjs-app
-npm start
-```
-
-Runs on: `http://localhost:3000`
-
-### FastAPI Application
-
-```bash
-cd fastapi-app
-source venv/bin/activate
-uvicorn --host 0.0.0.0 --port 8082 src.main:app --no-access-log --loop uvloop --http httptools --workers 1 --timeout-graceful-shutdown 30
-```
-
-Runs on: `http://localhost:8082`
-
-### Starlette Application
-
-```bash
-cd starlette-app
-source venv/bin/activate
-uvicorn --host 0.0.0.0 --port 8081 src.main:app --no-access-log --loop uvloop --http httptools --workers 1 --timeout-graceful-shutdown 30
-```
-
-Runs on: `http://localhost:8081`
-
-### Quarkus Application
-
-```bash
-cd quarkus-app
-./mvnw clean package -DskipTests
-java -jar target/quarkus-app/quarkus-run.jar
-```
-
-Runs on: `http://localhost:3003`
+- Have Bun, Node.js, Python, OpenJDK, Docker installed
+- Run `./start_all_apps.sh` to start all applications.
+- Run `./kill_all_apps.sh` to stop all applications.
 
 ## Single CPU Core Configuration
 
 All applications are configured to use only **1 CPU core**:
 
 - **Express.js**: Node.js cluster with 1 worker + `UV_THREADPOOL_SIZE=1`
+- **Express.js Bun**: Bun cluster with 1 worker + `UV_THREADPOOL_SIZE=1`
 - **Next.js**: `next.config.js` with `cpus: 1` + `UV_THREADPOOL_SIZE=1`
 - **FastAPI**: Uvicorn with `workers=1` + uvloop event loop
 - **Starlette**: Uvicorn with `workers=1` + uvloop event loop
